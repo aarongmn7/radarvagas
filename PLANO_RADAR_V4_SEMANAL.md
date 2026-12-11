@@ -119,3 +119,39 @@ Para criar e rodar esse ativo 3D no centro do site sem pesar o carregamento na V
 - [ ] **Passo 4 (UI Orbital & Zero-Scroll Inicial):** Substituir a barra de filtros tradicional em `index.html`, `style.css` e `app.js` pelo **Hub Orbital Central** (Arte/Filtro no meio, Países à esquerda, Vagas/Trilhas à direita, Opções Adicionais embaixo) e ocultar a grade de cards até que o usuário interaja.
 - [ ] **Passo 5:** Adicionar segundo cronjob no `cron-job.org` para Sábado às `20:00` disparando a rotina semanal.
 
+---
+
+## 7. Expansão de Alcance, Score 2.0 & Conversão (Brainstorm V4.5)
+
+> Registrado em **11/12/2026** para revisão e execução em fases junto com o Radar V4.
+
+### 7.1. Novas Fontes de Alto Sinal & Baixa Concorrência (Raio de Alcance)
+* **GitHub Issues BR (Zero-Dep / JSON puro):** Consumir `api.github.com/repos/.../issues` de repositórios curados (`backend-br/vagas`, `frontend-br/vagas`, `react-brasil/vagas`, `qa-brasil/vagas`) — alta concentração de vagas Júnior/Estágio Remoto BR com menor concorrência que o LinkedIn.
+* **ATS Públicos Diretos (`data/target_companies.json`):** Lista curada de 30–50 empresas tech BR/LATAM que utilizam **Greenhouse**, **Lever** ou **Ashby** (endpoints JSON públicos), capturando vagas antes de serem impulsionadas em agregadores.
+* **Portais BR/LATAM:** Integrar **Remotar.com.br** e **Get on Board** para reforçar vagas remotas no Brasil e América Latina.
+* **Expansão de Sinônimos de Cargo ("Oceano Azul"):** Incluir variações subexploradas nas buscas: *Software Engineer I, Associate Software Engineer, Analista de Sistemas Jr, Analista de Desenvolvimento Jr, Desenvolvedor de Automações / Analista de Automação, Solutions Engineer Jr, Implementation Analyst, QA Engineer Jr*.
+
+### 7.2. Motor de Score 2.0 (2 Eixos — 0 a 100)
+* **Qualidade da Vaga (`0–50`):** Recência (bônus extra para publicação `< 6h` / `< 12h`), aprovação no filtro Anti-Ghost/Anti-Farming, clareza da descrição (stack, modelo de contratação/faixa) e remoto real.
+* **Fit Real com Aaron (`0–50`):** Aderência à stack real (`Node.js`, `TypeScript`, `PostgreSQL`, `React`, `Python`, `IA/LLM`, `QA`, `ERP`, `Observabilidade/Monitoramento`) + bônus para nível **Júnior/Estágio real**.
+* **Detector de "Falso Júnior" e "Falso Remoto":** Regras regex no corpo da vaga aplicando penalização forte quando o título promete *"Júnior Remoto"*, mas o texto exige `3+ / 4+ / 5+ anos`, `híbrido`, `presencial` ou residência obrigatória em outra cidade/estado.
+
+### 7.3. Ponte Direta: Radar → `cv-tailor-engine`
+* **Exportação Automática para Inbox:** Vagas com **Score >= 85** podem ser enviadas (via `fetch_job_details.js` / comando rápido) diretamente como `.txt` para `pessoal/curriculos/newcandidaturas/` prontas para geração de currículo A4 sob medida.
+* **Tag Automática de "Case Recomendado":** O motor marca qual case real do `dossie_aaron.md` destacar conforme o perfil da vaga:
+  * *Full Stack / Produto:* Aplicação Web Modular em produção (cliente corporativo de logística — Rastreio de Notebooks/RMM, Offboarding AD/Google, Assinaturas Outlook).
+  * *Backend / Automação / Dados:* Automação em Python para prestação de contas de licitações (parsing ERP → DOCX/OOXML) + Folha de Ponto automatizada em Excel.
+  * *Infra / ERP / Observabilidade:* Mapeamento, documentação e implementação direta no ERP de Links/Firewalls com abertura automática de chamado.
+  * *QA / Debugging / IA:* Diagnóstico e correção de bug nativo (PABX Iungo v2 / permissionamento Java) com análise assistida por IA.
+
+### 7.4. Alerta Relâmpago ("Janela de Ouro")
+* Webhook leve (**Discord/Telegram**) disparado exclusivamente para vagas **Tier S** (`Score >= 90` + Júnior/Estágio + Remoto BR/LATAM + publicada há `< 6h`), garantindo aplicação na primeira janela de triagem.
+
+### 7.5. Tracker de Conversão por Fonte
+* Registrar em histórico leve de candidaturas a **fonte de origem** de cada vaga que gerou resposta/entrevista (GitHub BR vs. ATS Direto vs. LinkedIn Guest vs. Remotar/Get on Board), permitindo recalibrar pesos mensalmente com base em conversão real.
+
+### 7.6. Ordem Sugerida de Execução (Fases)
+- [ ] **Fase 1 (Alcance + Precisão):** Conectores GitHub Issues BR + novos sinônimos de cargo + Score 2.0 (Qualidade + Fit + Detector Falso Júnior/Remoto).
+- [ ] **Fase 2 (Ciclo Semanal + Anti-Ghost):** Buffer `data/weekly/*.json`, `seen_signatures.json`, `build_weekly_report.js` e cronjob de sábado 20h.
+- [ ] **Fase 3 (UI + Alertas + Ponte CV):** Hub Orbital Zero-Scroll, webhook Tier S (`< 6h`), exportação direta para `newcandidaturas/` com tag de Case Recomendado e Tracker de Conversão.
+
