@@ -1,10 +1,9 @@
 name: Radar Diário de Vagas Remotas
 
 on:
-  schedule:
-    # Disparo diário oficial matinal: 11:50 UTC (08:50 BRT / 07:50 MT)
-    # Minuto :50 foge do congestionamento massivo do início de hora (:00) no GitHub Actions
-    - cron: '50 11 * * *'
+  # schedule desativado para evitar atraso (~7h) na fila do GitHub Actions.
+  # Disparo diário oficial via cron-job.org às 07:30 BRT (America/Sao_Paulo)
+  # chamando workflow_dispatch (ver DADOS/docs/pessoal/projetos/codigo/radar-web/CRON_JOB_ORG_SETUP.md).
   workflow_dispatch:
     inputs:
       force:
@@ -20,7 +19,7 @@ concurrency:
 jobs:
   update-radar:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 60
     permissions:
       contents: write
 
